@@ -1,0 +1,73 @@
+/* ── pwa-safezone / pwa-reset.css ──────────────────────────────────────
+ *
+ * Installable-PWA scroll-lock and viewport-sanity reset.
+ *
+ * IMPORTANT: do NOT put `position: fixed` on <html>. On iOS Safari that
+ * detaches the layout viewport from the visual viewport — descendant
+ * `position:fixed; inset:0` boxes stop touching the device edges, and
+ * `window.innerWidth` reports a bogus, oversized value (e.g. 524 on a
+ * 393pt-wide screen). Lock scrolling on <body> only.
+ *
+ * EVEN WITH THIS RESET, on some iOS PWA configurations the layout
+ * viewport STILL ends up larger than the device (we've measured
+ * 524×1057 on a 393×852 device — exactly 4/3 zoom-out). That means
+ * `position:fixed; inset:0` on any descendant lands inside the layout
+ * viewport, not the device. The rules below ARE the fix that's safe to
+ * ship; the *additional* fix for fixed-position children is:
+ *
+ *   1. Use <SafeShell> (recommended): anchors with top:0/left:0 and
+ *      sizes with 100vw/100lvh, hitting the real device edges.
+ *   2. Or apply `.sz-device-fullscreen` to your own fixed element.
+ *   3. Never use right:0 / bottom:0 / inset:0 on fixed-position
+ *      elements that need to touch the device edge — they collapse to
+ *      the layout viewport.
+ *
+ * This file is opt-in. Import it (or copy its rules) when you want the
+ * shell to feel like an app, not a webpage.
+ * ──────────────────────────────────────────────────────────────────── */
+
+html,
+body {
+  /* Kill iOS double-tap zoom + tap delay on shell chrome. */
+  touch-action: manipulation;
+  /* Kill the grey tap highlight that screams "this is a website". */
+  -webkit-tap-highlight-color: transparent;
+  /* Stop horizontal rubber-band even in a normal browser tab. */
+  overscroll-behavior-x: none;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  html,
+  body {
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body {
+    /* Only the body — never <html> — gets fixed positioning. */
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Re-allow text selection / native callout on real content. */
+  input,
+  textarea,
+  [contenteditable="true"],
+  .selectable,
+  pre,
+  code,
+  .pwa-selectable,
+  .pwa-selectable * {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+}

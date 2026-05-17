@@ -1,0 +1,5 @@
+/* Aggregate entry consumed by the Vite playground only.
+ * In published builds, `pwa-safezone/css` resolves to dist/pwa-safezone.css
+ * produced by scripts/copy-css.mjs. */
+@import "../src/css/01-pwa-reset.css";
+@import "../src/css/02-utilities.css";

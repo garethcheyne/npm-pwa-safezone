@@ -1,0 +1,81 @@
+/* ── pwa-safezone / utilities.css ─────────────────────────────────────
+ *
+ * Plain utility classes for the safe-area insets and the home-indicator
+ * gap. Works without any preprocessor / framework. Pair with the JS
+ * helpers if you need px values for layout calculations.
+ * ──────────────────────────────────────────────────────────────────── */
+
+/* CSS variables that mirror the env() values, with sensible fallbacks.
+ * Useful inside calc() expressions where env() can't always be nested. */
+:root {
+  --sz-safe-top: env(safe-area-inset-top, 0px);
+  --sz-safe-right: env(safe-area-inset-right, 0px);
+  --sz-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --sz-safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* Padding ─────────────────────────────────────────────────────────── */
+.sz-pt-safe { padding-top: var(--sz-safe-top); }
+.sz-pr-safe { padding-right: var(--sz-safe-right); }
+.sz-pb-safe { padding-bottom: var(--sz-safe-bottom); }
+.sz-pl-safe { padding-left: var(--sz-safe-left); }
+.sz-px-safe { padding-left: var(--sz-safe-left); padding-right: var(--sz-safe-right); }
+.sz-py-safe { padding-top: var(--sz-safe-top); padding-bottom: var(--sz-safe-bottom); }
+.sz-p-safe  {
+  padding-top: var(--sz-safe-top);
+  padding-right: var(--sz-safe-right);
+  padding-bottom: var(--sz-safe-bottom);
+  padding-left: var(--sz-safe-left);
+}
+
+/* Margin ──────────────────────────────────────────────────────────── */
+.sz-mt-safe { margin-top: var(--sz-safe-top); }
+.sz-mr-safe { margin-right: var(--sz-safe-right); }
+.sz-mb-safe { margin-bottom: var(--sz-safe-bottom); }
+.sz-ml-safe { margin-left: var(--sz-safe-left); }
+
+/* Inset (for absolutely-positioned children) ─────────────────────── */
+.sz-top-safe    { top: var(--sz-safe-top); }
+.sz-right-safe  { right: var(--sz-safe-right); }
+.sz-bottom-safe { bottom: var(--sz-safe-bottom); }
+.sz-left-safe   { left: var(--sz-safe-left); }
+
+/* Device-fullscreen helper — covers the full device on iOS PWA.
+ *
+ * On iOS in standalone mode, `position:fixed; inset:0` lands at the
+ * *layout* viewport, which is detached from the visual viewport and
+ * smaller than the device. The fix is to anchor at top:0/left:0 only,
+ * and size the element with 100vw / 100lvh (largest viewport units).
+ * Never use right:0 or bottom:0 — they collapse back to the layout
+ * viewport edges. */
+.sz-device-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100lvh;
+}
+
+/* Home-indicator zone (iOS) — the strip between where the layout
+ * viewport ends and the device's true bottom edge. Equal to
+ * `100lvh - 100svh`. Anchored with top+100lvh math instead of bottom:0
+ * for the same reason as .sz-device-fullscreen above. */
+.sz-home-indicator-zone {
+  position: fixed;
+  top: calc(100lvh - (100lvh - 100svh));
+  left: 0;
+  width: 100vw;
+  height: calc(100lvh - 100svh);
+  pointer-events: none;
+}
+
+/* Dynamic Island / notch zone — the strip iOS reserves at the top in
+ * standalone mode. Use as a fixed bar you can paint into. */
+.sz-dynamic-island-zone {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: var(--sz-safe-top);
+  pointer-events: none;
+}

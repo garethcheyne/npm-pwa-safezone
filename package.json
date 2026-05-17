@@ -1,0 +1,85 @@
+{
+  "name": "pwa-safezone",
+  "version": "0.1.0",
+  "description": "Safe-area, viewport and themeable-decoration primitives for installable web apps (PWA). React-Native-Safe-Area-Context-style API, web-native.",
+  "keywords": [
+    "pwa",
+    "safe-area",
+    "safe-area-inset",
+    "viewport",
+    "dynamic-island",
+    "home-indicator",
+    "ios",
+    "android",
+    "standalone",
+    "react"
+  ],
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/garethcheyne/npm-pwa-safezone.git"
+  },
+  "homepage": "https://github.com/garethcheyne/npm-pwa-safezone#readme",
+  "bugs": {
+    "url": "https://github.com/garethcheyne/npm-pwa-safezone/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./css": "./dist/pwa-safezone.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "tsup && npm run build:css",
+    "build:css": "node ./scripts/copy-css.mjs",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run clean && npm run build",
+    "play": "vite playground",
+    "play:lan": "vite playground --host",
+    "play:https": "vite playground --host"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": false },
+    "react-dom": { "optional": false }
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-basic-ssl": "^1.2.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.7"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

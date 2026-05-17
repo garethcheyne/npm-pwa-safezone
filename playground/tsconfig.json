@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "allowImportingTsExtensions": false,
+    "paths": {
+      "pwa-safezone": ["../src/index.ts"],
+      "pwa-safezone/css": ["./styles.css"]
+    }
+  },
+  "include": ["./**/*.ts", "./**/*.tsx"]
+}
